@@ -1,0 +1,10 @@
+torch
+diffusers
+transformers
+accelerate
+scipy
+pydantic
+gradio
+python-dotenv
+google-genai
+replicate
