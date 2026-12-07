@@ -6,12 +6,7 @@ from scipy.io.wavfile import write
 
 pipe = None
 
-def generate_audio(
-    audio_prompt: str,
-    output_path: str | Path,
-    time: float = 10.0,
-    steps: int = 50,
-):
+def generate_audio(audio_prompt, output_path):
     global pipe
     cleaned = audio_prompt.strip()
 
@@ -29,7 +24,7 @@ def generate_audio(
                                                  language_model=language_model,
                                                  torch_dtype=torch.float16,).to(device)
 
-    audio = pipe(cleaned, audio_length_in_s=time, num_inference_steps=steps).audios[0]
+    audio = pipe(cleaned, audio_length_in_s=10.0, num_inference_steps=50).audios[0]
     write(str(path), rate=16000, data=audio)
 
     return path

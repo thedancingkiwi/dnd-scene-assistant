@@ -5,7 +5,7 @@ import requests
 visual_model = "black-forest-labs/flux-schnell"
 
 
-def generate_image(visual_prompt: str, output_path: str | Path):
+def generate_image(visual_prompt, output_path):
         cleaned = visual_prompt.strip()
         resolved_token = os.getenv("REPLICATE_API_TOKEN")
         path = Path(output_path)

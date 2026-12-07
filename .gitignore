@@ -8,3 +8,4 @@ outputs/
 *.webp
 
 __pycache__
+.gradio

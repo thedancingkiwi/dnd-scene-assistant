@@ -15,7 +15,7 @@ system_prompt = (
     "for audio synthesis."
 )
 
-def router(narrative: str):
+def router(narrative):
     cleaned = narrative.strip()
 
     resolved_key = os.getenv("GEMINI_API_KEY")
