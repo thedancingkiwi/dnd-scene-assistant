@@ -6,7 +6,7 @@ from google.genai import types
 from schemas import PromptSchema
 
 load_dotenv()
-model = "gemini-flash-latest"
+model = "gemini-3.5-flash-lite"
 
 system_prompt = (
     "You are a multimodal scene router. Given a user's scene description, "
@@ -15,10 +15,10 @@ system_prompt = (
     "for audio synthesis."
 )
 
-def router(narrative: str, model: str = model, api_key: str | None = None,) -> PromptSchema:
+def router(narrative: str):
     cleaned = narrative.strip()
 
-    resolved_key = api_key or os.getenv("GEMINI_API_KEY")
+    resolved_key = os.getenv("GEMINI_API_KEY")
     client = genai.Client(api_key=resolved_key)
     response = client.models.generate_content(
         model=model,
@@ -30,6 +30,4 @@ def router(narrative: str, model: str = model, api_key: str | None = None,) -> P
         ),
     )
 
-    if response.parsed is None:
-        raise RuntimeError("Model response did not parse into PromptSchema.")
     return response.parsed

@@ -1,8 +1,10 @@
 # Secrets
 .env
 
-# Generated media & Slurm job logs
+# Outputs
 outputs/
 *.wav
 *.png
 *.webp
+
+__pycache__
